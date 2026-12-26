@@ -109,6 +109,34 @@
       ]
     },
     {
+      "name": "transformer_in_numpy",
+      "url": "https://github.com/hariomlohardev/transformer_in_numpy",
+      "featured": true,
+      "status": "shipped",
+      "statusLabel": "New · shipped",
+      "description": "Decoder-only transformer from scratch in NumPy — multi-head causal attention with RoPE, RMSNorm, GELU/SwiGLU, BPE tokenizer, every backward pass written by hand.",
+      "chips": [
+        "transformer",
+        "NumPy",
+        "attention",
+        "RoPE",
+        "BPE",
+        "from scratch"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 50.5,
+          "color": "#3572A5"
+        },
+        {
+          "name": "Jupyter Notebook",
+          "pct": 49.5,
+          "color": "#DA5B0B"
+        }
+      ]
+    },
+    {
       "name": "micrograd_hk",
       "url": "https://github.com/hariomlohardev/micrograd-hk",
       "featured": true,
@@ -158,42 +186,6 @@
           "name": "HTML",
           "pct": 10.8,
           "color": "#E34C26"
-        }
-      ]
-    },
-    {
-      "name": "inkdown",
-      "url": "https://github.com/hariomlohardev/inkdown",
-      "featured": false,
-      "status": "shipped",
-      "statusLabel": "v1.1.0 · shipped",
-      "description": "Notion for Markdown — write in a clean editor, ship plain .md files. Local-first desktop app: no account, no lock-in.",
-      "chips": [
-        "Markdown",
-        "editor",
-        "desktop",
-        "local-first"
-      ],
-      "languages": [
-        {
-          "name": "JavaScript",
-          "pct": 56.0,
-          "color": "#F1E05A"
-        },
-        {
-          "name": "CSS",
-          "pct": 22.3,
-          "color": "#663399"
-        },
-        {
-          "name": "HTML",
-          "pct": 12.2,
-          "color": "#E34C26"
-        },
-        {
-          "name": "Python",
-          "pct": 9.5,
-          "color": "#3572A5"
         }
       ]
     }

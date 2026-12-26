@@ -42,6 +42,7 @@ function toSlug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").re
 function pageTitle(p){
   const topics={
     'agi-research':'Neural Networks from Scratch',
+    'transformer-in-numpy':'Decoder-Only Transformer in NumPy',
     'micrograd-hk':'NumPy Autograd Engine',
     'peek':'Codebase Explorer CLI',
     'inkdown':'Local Markdown Editor',

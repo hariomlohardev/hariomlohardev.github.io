@@ -79,6 +79,85 @@
       "cover": null
     },
     {
+      "id": "transformer-in-numpy",
+      "slug": "transformer-in-numpy",
+      "name": "transformer_in_numpy",
+      "kind": "repo",
+      "page": "project-transformer-in-numpy.html",
+      "url": "https://github.com/hariomlohardev/transformer_in_numpy",
+      "detailUrl": "https://hariomlohardev.github.io/projects/p/transformer-in-numpy/",
+      "demoUrl": null,
+      "repoUrl": "https://github.com/hariomlohardev/transformer_in_numpy",
+      "featured": true,
+      "status": "shipped",
+      "statusLabel": "New · shipped",
+      "description": "Decoder-only transformer from scratch in NumPy — multi-head causal attention with RoPE, RMSNorm, GELU/SwiGLU, BPE tokenizer, every backward pass written by hand.",
+      "metaDescription": "Decoder-only transformer built from scratch in NumPy — RoPE attention, RMSNorm, weight-tied embeddings, BPE tokenizer, checked against PyTorch references.",
+      "longDescription": "A decoder-only transformer built from scratch in NumPy — every backward pass written by hand, no autograd. Each component is checked against a PyTorch reference in `float64`.\n\nToken embeddings with weight tying to the output head, multi-head causal self-attention with rotary position embeddings (RoPE), pre-norm decoder blocks with residual connections, LayerNorm and RMSNorm, a GELU feed-forward network plus a SwiGLU implementation, cross-entropy loss with SGD and AdamW, a byte-level BPE tokenizer (512 tokens, trained on the training split only), and greedy text generation.\n\n```bash\ngit clone https://github.com/hariomlohardev/transformer_in_numpy.git\ncd transformer_in_numpy\npip install numpy tokenizers matplotlib\npython main.py\n```\n\nDefault config: vocab 512, context 32, embedding 64, 4 attention heads, 2 decoder blocks. `python -m pytest -s` runs the NumPy-vs-PyTorch output and gradient checks. MIT licensed.",
+      "chips": [
+        "transformer",
+        "NumPy",
+        "attention",
+        "RoPE",
+        "BPE",
+        "from scratch"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 50.5,
+          "color": "#3572A5"
+        },
+        {
+          "name": "Jupyter Notebook",
+          "pct": 49.5,
+          "color": "#DA5B0B"
+        }
+      ],
+      "highlights": [
+        "Decoder-only transformer with zero autograd — all backward passes by hand",
+        "Multi-head causal self-attention with rotary position embeddings (RoPE)",
+        "Pre-norm blocks, residual connections, LayerNorm and RMSNorm",
+        "GELU feed-forward plus a SwiGLU implementation, weight-tied head",
+        "Byte-level BPE tokenizer (512 tokens) and greedy text generation",
+        "Every module tested against a PyTorch reference in float64"
+      ],
+      "stats": [
+        {
+          "label": "Vocab",
+          "value": "512"
+        },
+        {
+          "label": "Blocks",
+          "value": "2"
+        },
+        {
+          "label": "Python",
+          "value": "3.12+"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How is this different from just using PyTorch?",
+          "a": "PyTorch is the test oracle, not the engine — every forward and backward pass is NumPy written by hand, then compared against the same computation in PyTorch in float64."
+        },
+        {
+          "q": "What tokenizer does it use?",
+          "a": "A byte-level BPE tokenizer with 512 tokens, trained on the training split only, with a round-trip test."
+        },
+        {
+          "q": "Can I run it on my machine?",
+          "a": "Yes — Python 3.12+ and NumPy 2.0+, clone and run python main.py. On Linux or macOS, change the backslash data paths in main.py and nn/data_loader.py to forward slashes."
+        }
+      ],
+      "relatedSlugs": [
+        "day-040-multi-head-residual",
+        "day-039-attention-by-hand",
+        "day-032-cnn-from-scratch"
+      ],
+      "cover": null
+    },
+    {
       "id": "micrograd-hk",
       "slug": "micrograd-hk",
       "name": "micrograd_hk",
@@ -237,7 +316,7 @@
       "detailUrl": "https://hariomlohardev.github.io/projects/p/inkdown/",
       "demoUrl": null,
       "repoUrl": "https://github.com/hariomlohardev/inkdown",
-      "featured": true,
+      "featured": false,
       "status": "shipped",
       "statusLabel": "v1.1.0 · shipped",
       "description": "Notion for Markdown — write in a clean editor, ship plain .md files. Local-first desktop app: no account, no lock-in.",
