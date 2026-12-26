@@ -158,78 +158,82 @@
       "cover": null
     },
     {
-      "id": "micrograd-hk",
-      "slug": "micrograd-hk",
-      "name": "micrograd_hk",
+      "id": "shakespeare-lstm",
+      "slug": "shakespeare-lstm",
+      "name": "shakespeare_lstm",
       "kind": "repo",
-      "page": "project-micrograd-hk.html",
-      "url": "https://github.com/hariomlohardev/micrograd-hk",
-      "detailUrl": "https://hariomlohardev.github.io/projects/p/micrograd-hk/",
+      "page": "project-shakespeare-lstm.html",
+      "url": "https://github.com/hariomlohardev/shakespeare-LSTM",
+      "detailUrl": "https://hariomlohardev.github.io/projects/p/shakespeare-lstm/",
       "demoUrl": null,
-      "repoUrl": "https://github.com/hariomlohardev/micrograd-hk",
+      "repoUrl": "https://github.com/hariomlohardev/shakespeare-LSTM",
       "featured": true,
       "status": "shipped",
-      "statusLabel": "On PyPI · shipped",
-      "description": "A tiny autograd engine on NumPy — a Value graph with vectorised backprop and gradient descent, written before touching a framework. Inspired by micrograd, but matrix-driven: pip install micrograd_hk, Colab demo included.",
-      "metaDescription": "A tiny autograd engine on NumPy — a Value graph with vectorised backprop and gradient descent, written before touching a framework. pip install micrograd_hk.",
-      "longDescription": "A tiny autograd engine built on NumPy for fast, matrix-driven backpropagation — the from-scratch work of the AGI notebook, packaged so anyone can install it.\n\nIt implements a minimal `Value` computation graph, inspired by [karpathy/micrograd](https://github.com/karpathy/micrograd), but where micrograd differentiates scalar by scalar, this one vectorises every operation over full NumPy matrices — so training is significantly faster. `@`, `+`, `-`, `**`, `sum` and `tanh` all carry a backward pass.\n\nOn top of the engine sit a small `DenseLayer` / `MLP` API and a `Trainer` with automatic checkpointing and five optimisers: SGD, Momentum, RMSProp, Adam, and **Adam-M** — a modified Adam derived and tuned as part of this project.\n\n```bash\npip install micrograd_hk\n```\n\n```python\nfrom micrograd_hk import Value, DenseLayer, MLP, Trainer\n\nm = MLP(shape=[1, 3], nouts=[8, 8, 1])\ntrainer = Trainer(m, xs_matrix, ys_matrix)\nfinal_loss, y_pred = trainer.train(lr=0.01, iterations=3000, optimizer=\"adam_m\")\n```\n\nThere is a runnable [Colab demo](https://colab.research.google.com/github/hariomlohardev/micrograd-hk/blob/main/demo.ipynb) if you would rather read it than install it. MIT licensed, Python 3.8+.",
+      "statusLabel": "New · shipped",
+      "description": "Character-level LSTM trained on Shakespeare — embedding, stacked LSTM, LayerNorm, softmax. Seed it with ROMEO: and it answers back in Early Modern gibberish. Colab demo included.",
+      "metaDescription": "Character-level LSTM text generator trained on Shakespeare — seed a speaker like ROMEO:, generate dialogue. Colab demo included.",
+      "longDescription": "A character-level LSTM neural network trained on the works of William Shakespeare — part of the learning journey, built the simplest possible way.\n\nEmbedding (63, 128) with dropout, a 128-wide stacked LSTM, LayerNorm, more dropout, and a dense softmax over 63 characters. Trained with sequence length 16, batch size 128, 15 epochs, Adam at lr=1e-2 with weight decay 1e-3, mean cross-entropy loss.\n\n```bash\ngit clone https://github.com/hariomlohardev/shakespeare-LSTM.git\ncd shakespeare-LSTM\npip install -r requirements.txt\n```\n\nNo install needed if you prefer: `gen.ipynb` runs the whole thing in Colab — seed a speaker and read what comes out. Honest disclaimer from the README: it works, but it generates gibberish (only sometimes).",
       "chips": [
-        "autograd",
-        "NumPy",
-        "backprop",
-        "Adam-M",
-        "PyPI",
-        "MIT"
+        "LSTM",
+        "NLP",
+        "char-level",
+        "Shakespeare",
+        "Colab",
+        "from scratch"
       ],
       "languages": [
         {
-          "name": "Jupyter Notebook",
-          "pct": 80.3,
-          "color": "#DA5B0B"
+          "name": "Python",
+          "pct": 64.1,
+          "color": "#3572A5"
         },
         {
-          "name": "Python",
-          "pct": 19.7,
-          "color": "#3572A5"
+          "name": "Jupyter Notebook",
+          "pct": 35.9,
+          "color": "#DA5B0B"
         }
       ],
       "highlights": [
-        "Matrix-first `Value` autograd engine with a full backward pass",
-        "Vectorised over NumPy matrices, not scalar by scalar",
-        "`DenseLayer` and `MLP` building blocks",
-        "Five optimisers: SGD, Momentum, RMSProp, Adam and a custom Adam-M",
-        "`Trainer` with automatic checkpoint save and load",
-        "Written before touching PyTorch — the maths first, the framework after"
+        "Character-level LSTM trained on Shakespeare's complete works",
+        "Embedding, stacked LSTM, LayerNorm and softmax — the simple path",
+        "Seq 16, batch 128, 15 epochs, Adam 1e-2, cross-entropy loss",
+        "Seed any speaker (ROMEO:) and generate dialogue back",
+        "One-click Colab notebook — no install needed",
+        "Honest results: eloquent gibberish, sometimes"
       ],
       "stats": [
         {
-          "label": "Optimisers",
-          "value": "5"
+          "label": "Vocab",
+          "value": "63"
         },
         {
-          "label": "Python",
-          "value": "3.8+"
+          "label": "Epochs",
+          "value": "15"
         },
         {
-          "label": "License",
-          "value": "MIT"
+          "label": "Demo",
+          "value": "Colab"
         }
       ],
       "faq": [
         {
-          "q": "How is this different from micrograd?",
-          "a": "micrograd differentiates one scalar at a time. micrograd_hk keeps the same minimal Value graph but vectorises every operation over NumPy matrices, so a network trains in a fraction of the time while the code stays readable."
-        },
-        {
-          "q": "What is Adam-M?",
-          "a": "A modified Adam developed and tuned inside this project, selected with optimizer=\"adam_m\". SGD, Momentum, RMSProp and standard Adam ship alongside it."
+          "q": "What does it actually generate?",
+          "a": "Shakespeare-flavoured gibberish with correct speaker formatting — ROMEO:, CLEOPATRA:, line breaks and all. Read the demo in the README before judging it."
         },
         {
           "q": "Can I try it without installing anything?",
-          "a": "Yes — open demo.ipynb in Colab from the repo badge and run it top to bottom."
+          "a": "Yes — open gen.ipynb in Colab from the repo badge and run it top to bottom."
+        },
+        {
+          "q": "Why build something so small?",
+          "a": "It is a learning project: embeddings, sequence batching, hidden states and sampling, understood end to end before scaling up to Transformers."
         }
       ],
-      "relatedSlugs": [],
+      "relatedSlugs": [
+        "day-040-multi-head-residual",
+        "day-039-attention-by-hand",
+        "day-032-cnn-from-scratch"
+      ],
       "cover": null
     },
     {
@@ -301,6 +305,81 @@
         {
           "q": "Can I contribute?",
           "a": "Yes — the repo keeps a set of issues labelled good first issue. Install with pip install -e \"./peek[dev]\" and the test suite runs locally."
+        }
+      ],
+      "relatedSlugs": [],
+      "cover": null
+    },
+    {
+      "id": "micrograd-hk",
+      "slug": "micrograd-hk",
+      "name": "micrograd_hk",
+      "kind": "repo",
+      "page": "project-micrograd-hk.html",
+      "url": "https://github.com/hariomlohardev/micrograd-hk",
+      "detailUrl": "https://hariomlohardev.github.io/projects/p/micrograd-hk/",
+      "demoUrl": null,
+      "repoUrl": "https://github.com/hariomlohardev/micrograd-hk",
+      "featured": false,
+      "status": "shipped",
+      "statusLabel": "On PyPI · shipped",
+      "description": "A tiny autograd engine on NumPy — a Value graph with vectorised backprop and gradient descent, written before touching a framework. Inspired by micrograd, but matrix-driven: pip install micrograd_hk, Colab demo included.",
+      "metaDescription": "A tiny autograd engine on NumPy — a Value graph with vectorised backprop and gradient descent, written before touching a framework. pip install micrograd_hk.",
+      "longDescription": "A tiny autograd engine built on NumPy for fast, matrix-driven backpropagation — the from-scratch work of the AGI notebook, packaged so anyone can install it.\n\nIt implements a minimal `Value` computation graph, inspired by [karpathy/micrograd](https://github.com/karpathy/micrograd), but where micrograd differentiates scalar by scalar, this one vectorises every operation over full NumPy matrices — so training is significantly faster. `@`, `+`, `-`, `**`, `sum` and `tanh` all carry a backward pass.\n\nOn top of the engine sit a small `DenseLayer` / `MLP` API and a `Trainer` with automatic checkpointing and five optimisers: SGD, Momentum, RMSProp, Adam, and **Adam-M** — a modified Adam derived and tuned as part of this project.\n\n```bash\npip install micrograd_hk\n```\n\n```python\nfrom micrograd_hk import Value, DenseLayer, MLP, Trainer\n\nm = MLP(shape=[1, 3], nouts=[8, 8, 1])\ntrainer = Trainer(m, xs_matrix, ys_matrix)\nfinal_loss, y_pred = trainer.train(lr=0.01, iterations=3000, optimizer=\"adam_m\")\n```\n\nThere is a runnable [Colab demo](https://colab.research.google.com/github/hariomlohardev/micrograd-hk/blob/main/demo.ipynb) if you would rather read it than install it. MIT licensed, Python 3.8+.",
+      "chips": [
+        "autograd",
+        "NumPy",
+        "backprop",
+        "Adam-M",
+        "PyPI",
+        "MIT"
+      ],
+      "languages": [
+        {
+          "name": "Jupyter Notebook",
+          "pct": 80.3,
+          "color": "#DA5B0B"
+        },
+        {
+          "name": "Python",
+          "pct": 19.7,
+          "color": "#3572A5"
+        }
+      ],
+      "highlights": [
+        "Matrix-first `Value` autograd engine with a full backward pass",
+        "Vectorised over NumPy matrices, not scalar by scalar",
+        "`DenseLayer` and `MLP` building blocks",
+        "Five optimisers: SGD, Momentum, RMSProp, Adam and a custom Adam-M",
+        "`Trainer` with automatic checkpoint save and load",
+        "Written before touching PyTorch — the maths first, the framework after"
+      ],
+      "stats": [
+        {
+          "label": "Optimisers",
+          "value": "5"
+        },
+        {
+          "label": "Python",
+          "value": "3.8+"
+        },
+        {
+          "label": "License",
+          "value": "MIT"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How is this different from micrograd?",
+          "a": "micrograd differentiates one scalar at a time. micrograd_hk keeps the same minimal Value graph but vectorises every operation over NumPy matrices, so a network trains in a fraction of the time while the code stays readable."
+        },
+        {
+          "q": "What is Adam-M?",
+          "a": "A modified Adam developed and tuned inside this project, selected with optimizer=\"adam_m\". SGD, Momentum, RMSProp and standard Adam ship alongside it."
+        },
+        {
+          "q": "Can I try it without installing anything?",
+          "a": "Yes — open demo.ipynb in Colab from the repo badge and run it top to bottom."
         }
       ],
       "relatedSlugs": [],

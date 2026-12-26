@@ -43,6 +43,7 @@ function pageTitle(p){
   const topics={
     'agi-research':'Neural Networks from Scratch',
     'transformer-in-numpy':'Decoder-Only Transformer in NumPy',
+    'shakespeare-lstm':'Character-Level LSTM on Shakespeare',
     'micrograd-hk':'NumPy Autograd Engine',
     'peek':'Codebase Explorer CLI',
     'inkdown':'Local Markdown Editor',

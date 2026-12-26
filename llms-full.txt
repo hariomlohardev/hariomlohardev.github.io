@@ -103,6 +103,46 @@ python main.py
 
 Default config: vocab 512, context 32, embedding 64, 4 attention heads, 2 decoder blocks. `python -m pytest -s` runs the NumPy-vs-PyTorch output and gradient checks. MIT licensed.
 
+## shakespeare_lstm — New · shipped
+- Detail: https://hariomlohardev.github.io/projects/p/shakespeare-lstm/
+- Repo/Live: https://github.com/hariomlohardev/shakespeare-LSTM
+- What: Character-level LSTM trained on Shakespeare — embedding, stacked LSTM, LayerNorm, softmax. Seed it with ROMEO: and it answers back in Early Modern gibberish. Colab demo included.
+
+A character-level LSTM neural network trained on the works of William Shakespeare — part of the learning journey, built the simplest possible way.
+
+Embedding (63, 128) with dropout, a 128-wide stacked LSTM, LayerNorm, more dropout, and a dense softmax over 63 characters. Trained with sequence length 16, batch size 128, 15 epochs, Adam at lr=1e-2 with weight decay 1e-3, mean cross-entropy loss.
+
+```bash
+git clone https://github.com/hariomlohardev/shakespeare-LSTM.git
+cd shakespeare-LSTM
+pip install -r requirements.txt
+```
+
+No install needed if you prefer: `gen.ipynb` runs the whole thing in Colab — seed a speaker and read what comes out. Honest disclaimer from the README: it works, but it generates gibberish (only sometimes).
+
+## peek — On PyPI · shipped
+- Detail: https://hariomlohardev.github.io/projects/p/peek/
+- Repo/Live: https://github.com/hariomlohardev/peek
+- What: htop for codebases — understand any repo in five seconds. Languages, size and structure in one screen: pip install peek-code && peek .
+
+A zero-config codebase cartographer. Point it at any repository and it draws the map: languages, size, structure and the files that actually matter — in about five seconds, entirely offline.
+
+```bash
+pip install peek-code
+peek .
+```
+
+The default is an interactive TUI built on Rich and Textual — `j/k` to move, `/` to filter, `o` to open a file in `$EDITOR`, `enter` for details. `peek --no-tui` prints a static Rich report for screenshots, pipes and CI, and `peek --html -o map.html` writes a shareable page.
+
+Two commands go further than a summary. `peek --pack` selects the highest-signal files within a token budget and prints them as one LLM-ready bundle — `peek --pack --ask "auth"` narrows it to a topic. `peek trace` walks a function tree across files: what calls it, what it calls, and how deep, with `--html` for a browsable version.
+
+```bash
+peek find "token validation" . --limit 10
+peek trace scan --depth 3 --html
+```
+
+Python 3.11+, ten themes, 146 tests, MIT. Issues tagged **good first issue** are open if you want to build on it.
+
 ## micrograd_hk — On PyPI · shipped
 - Detail: https://hariomlohardev.github.io/projects/p/micrograd-hk/
 - Repo/Live: https://github.com/hariomlohardev/micrograd-hk
@@ -127,29 +167,6 @@ final_loss, y_pred = trainer.train(lr=0.01, iterations=3000, optimizer="adam_m")
 ```
 
 There is a runnable [Colab demo](https://colab.research.google.com/github/hariomlohardev/micrograd-hk/blob/main/demo.ipynb) if you would rather read it than install it. MIT licensed, Python 3.8+.
-
-## peek — On PyPI · shipped
-- Detail: https://hariomlohardev.github.io/projects/p/peek/
-- Repo/Live: https://github.com/hariomlohardev/peek
-- What: htop for codebases — understand any repo in five seconds. Languages, size and structure in one screen: pip install peek-code && peek .
-
-A zero-config codebase cartographer. Point it at any repository and it draws the map: languages, size, structure and the files that actually matter — in about five seconds, entirely offline.
-
-```bash
-pip install peek-code
-peek .
-```
-
-The default is an interactive TUI built on Rich and Textual — `j/k` to move, `/` to filter, `o` to open a file in `$EDITOR`, `enter` for details. `peek --no-tui` prints a static Rich report for screenshots, pipes and CI, and `peek --html -o map.html` writes a shareable page.
-
-Two commands go further than a summary. `peek --pack` selects the highest-signal files within a token budget and prints them as one LLM-ready bundle — `peek --pack --ask "auth"` narrows it to a topic. `peek trace` walks a function tree across files: what calls it, what it calls, and how deep, with `--html` for a browsable version.
-
-```bash
-peek find "token validation" . --limit 10
-peek trace scan --depth 3 --html
-```
-
-Python 3.11+, ten themes, 146 tests, MIT. Issues tagged **good first issue** are open if you want to build on it.
 
 ## inkdown — v1.1.0 · shipped
 - Detail: https://hariomlohardev.github.io/projects/p/inkdown/

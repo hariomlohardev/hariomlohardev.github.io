@@ -137,29 +137,30 @@
       ]
     },
     {
-      "name": "micrograd_hk",
-      "url": "https://github.com/hariomlohardev/micrograd-hk",
+      "name": "shakespeare_lstm",
+      "url": "https://github.com/hariomlohardev/shakespeare-LSTM",
       "featured": true,
       "status": "shipped",
-      "statusLabel": "On PyPI · shipped",
-      "description": "A tiny autograd engine on NumPy — a Value graph with vectorised backprop and gradient descent, written before touching a framework. Inspired by micrograd, but matrix-driven: pip install micrograd_hk, Colab demo included.",
+      "statusLabel": "New · shipped",
+      "description": "Character-level LSTM trained on Shakespeare — embedding, stacked LSTM, LayerNorm, softmax. Seed it with ROMEO: and it answers back in Early Modern gibberish. Colab demo included.",
       "chips": [
-        "autograd",
-        "NumPy",
-        "backprop",
-        "PyPI",
-        "MIT"
+        "LSTM",
+        "NLP",
+        "char-level",
+        "Shakespeare",
+        "Colab",
+        "from scratch"
       ],
       "languages": [
         {
-          "name": "Jupyter Notebook",
-          "pct": 80.3,
-          "color": "#DA5B0B"
+          "name": "Python",
+          "pct": 64.1,
+          "color": "#3572A5"
         },
         {
-          "name": "Python",
-          "pct": 19.7,
-          "color": "#3572A5"
+          "name": "Jupyter Notebook",
+          "pct": 35.9,
+          "color": "#DA5B0B"
         }
       ]
     },

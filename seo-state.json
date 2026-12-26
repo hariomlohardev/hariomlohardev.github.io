@@ -52,7 +52,7 @@
     "lastmod": "2026-08-24"
   },
   "https://hariomlohardev.github.io/": {
-    "hash": "95d21418fa776abbc3f5615fe9119824cb1ac85ca8757ca8f338856fe608d666",
+    "hash": "6dfd91db00a62b89f70d30e8bab50d8a29eee3bf2338d473dcc6676df21bab90",
     "lastmod": "2026-12-26"
   },
   "https://hariomlohardev.github.io/opensource": {
@@ -60,7 +60,7 @@
     "lastmod": "2026-09-15T12:52:33.727Z"
   },
   "https://hariomlohardev.github.io/projects": {
-    "hash": "9e0bbff010c9507cd62459ace90fac12619d84588b717870fbffe146830011cc",
+    "hash": "d72c6cf0e23a92164a17bf2d1e86aad16e3dacebab397cb94d777fa00de2b2ee",
     "lastmod": "2026-12-26"
   },
   "https://hariomlohardev.github.io/projects/p/agi-research/": {
@@ -86,6 +86,10 @@
   "https://hariomlohardev.github.io/projects/p/practice-code/": {
     "hash": "6480fe789dac78808e29b2e07fba53fed35e8d7a5f0783b791403a0a0afb79c7",
     "lastmod": "2026-10-20"
+  },
+  "https://hariomlohardev.github.io/projects/p/shakespeare-lstm/": {
+    "hash": "7cc96b2de711df8b4a3659f8202338f789d5f451424b3c691b72d7192175bdcf",
+    "lastmod": "2026-12-26"
   },
   "https://hariomlohardev.github.io/projects/p/transformer-in-numpy/": {
     "hash": "9191d006af08bebf8d4f67dc9deb2eb833b982740fc8f382256e2751d7d75f63",
